@@ -171,8 +171,6 @@ def winsor_check():
     return lines
 
 
-if __name__ == "__main__":
-    main()
 
 
 def delay_check():
@@ -200,3 +198,7 @@ def delay_check():
     for k, v in measures.items():
         lines.append(f"   {k}: r = {np.corrcoef(v, d)[0, 1]:+.3f}")
     return lines
+
+
+if __name__ == "__main__":
+    main()

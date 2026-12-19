@@ -42,3 +42,9 @@ D. Placebo: illiquid half has NO true link; liquid half market loading 0.3-0.6 (
 E. Winsorised returns (1st/99th percentile per stock)
    as used: lambda1 raw 2.250 -> Dimson 3.785 (+68.2%), mean corr 0.0293 -> 0.0748 (+155%), ER 1, ED 1
    winsorised: lambda1 raw 2.323 -> Dimson 4.062 (+74.9%), mean corr 0.0310 -> 0.0822 (+165%), ER 1, ED 2
+
+F. Correlation of each stock's mean |adjustment| with
+   zero-return rate: r = -0.370
+   quiet-day share (volume < 10% of median): r = -0.448
+   log mean traded value: r = +0.386
+   measured delay: corr(stock today, market yesterday): r = +0.686
