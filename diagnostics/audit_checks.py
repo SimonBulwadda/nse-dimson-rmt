@@ -109,6 +109,7 @@ def main():
     for lo, hi in ((0.1, 0.3), (0.2, 0.45), (0.3, 0.6)):
         placebo(T, N, lo, hi)
     out.extend(winsor_check())
+    out.extend(delay_check())
     txt = "\n".join(out)
     Path(__file__).with_name("audit_checks_output.txt").write_text(txt + "\n")
     print(txt)
@@ -172,3 +173,30 @@ def winsor_check():
 
 if __name__ == "__main__":
     main()
+
+
+def delay_check():
+    """F. What predicts the size of each stock's adjustment (replaces the r = -0.4151 test)."""
+    df = load_panel()
+    price, log_r, std_r = build_returns(df)
+    X = std_r.values
+    names = list(std_r.columns)
+    vol = df.pivot(index="Date", columns="Code", values="Volume").reindex(std_r.index)
+    Q = quiet_mask(vol.values, CUTOFF)
+    Cr = np.corrcoef(X.T)
+    Ca = normalise(dimson_general(X, windows(Q)))
+    D = np.abs(Ca - Cr)
+    np.fill_diagonal(D, np.nan)
+    d = np.nanmean(D, 1)
+    m = X.mean(1)
+    measures = {
+        "zero-return rate": (log_r == 0).mean()[names].values,
+        "quiet-day share (volume < 10% of median)": Q.mean(0),
+        "log mean traded value": np.log((price.reindex(std_r.index) * vol).replace(0, np.nan).mean())[names].values,
+        "measured delay: corr(stock today, market yesterday)": np.array(
+            [np.corrcoef(X[1:, i], m[:-1])[0, 1] for i in range(len(names))]),
+    }
+    lines = ["\nF. Correlation of each stock's mean |adjustment| with"]
+    for k, v in measures.items():
+        lines.append(f"   {k}: r = {np.corrcoef(v, d)[0, 1]:+.3f}")
+    return lines
