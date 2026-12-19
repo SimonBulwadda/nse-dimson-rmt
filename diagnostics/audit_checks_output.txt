@@ -27,6 +27,12 @@ D. Placebo: illiquid half has NO true link; liquid half market loading 0.1-0.3 (
    share of factor 1 carried by placebo stocks (true 0; a random direction gives 0.5): raw 0.157, adaptive 0.430
    lambda1: raw 1.77, adaptive 2.19
 
+D. Placebo: illiquid half has NO true link; liquid half market loading 0.2-0.45 (100 fake data sets)
+   mean corr illiquid-placebo vs liquid: raw +0.0002, adaptive -0.0003 (true 0)
+   largest |corr| in that block (mean over sets): raw 0.148, adaptive 0.269
+   share of factor 1 carried by placebo stocks (true 0; a random direction gives 0.5): raw 0.040, adaptive 0.139
+   lambda1: raw 2.56, adaptive 2.76
+
 D. Placebo: illiquid half has NO true link; liquid half market loading 0.3-0.6 (100 fake data sets)
    mean corr illiquid-placebo vs liquid: raw +0.0002, adaptive -0.0008 (true 0)
    largest |corr| in that block (mean over sets): raw 0.147, adaptive 0.268

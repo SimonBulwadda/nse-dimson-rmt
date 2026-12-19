@@ -106,7 +106,7 @@ def main():
                          min_eig=round(ev.min(), 3), ER=er, ED=ed))
     p(pd.DataFrame(rows).to_string(index=False))
 
-    for lo, hi in ((0.1, 0.3), (0.3, 0.6)):
+    for lo, hi in ((0.1, 0.3), (0.2, 0.45), (0.3, 0.6)):
         placebo(T, N, lo, hi)
     out.extend(winsor_check())
     txt = "\n".join(out)
