@@ -177,6 +177,37 @@ def main():
     print(g.round(4).to_string())
     print(f"Correlation between a stock's zero-return rate and its gain: {np.corrcoef(g.zero_pct, g.mean_corr_change_vs_1lag)[0,1]:.3f}")
 
+
+    # ------------------------------------------------------------------ C
+    print("\n" + "=" * 78)
+    print("C. WHY THE LEAST-TRADED STOCKS DO NOT GAIN MOST")
+    print("=" * 78)
+    D1 = dimson_general(X, W_1)
+    Dsc = dimson_general(X, W_sc)
+    C1, Csc = normalise(D1), normalise(Dsc)
+    d1 = np.diag(D1)
+    Cnum = Dsc / np.sqrt(np.outer(d1, d1))   # new cross terms, old diagonal
+    mkt = X.mean(axis=1)
+    rows = []
+    for i, s in enumerate(stocks):
+        tot = np.mean(np.delete(Csc[i] - C1[i], i))
+        cross = np.mean(np.delete(Cnum[i] - C1[i], i))
+        as_q = as_l = 0.0
+        for l in (2, 3):
+            A = (X * W_sc[l]).T @ lagged(X, l) / (T - 1)
+            as_q += np.mean(np.delete(A[i], i))
+            as_l += np.mean(np.delete(A[:, i], i))
+        idx = [t for t in np.where(W_sc[2][:, i] > 0)[0] if t >= 3]
+        past = [mkt[t - 1] + mkt[t - 2] + (mkt[t - 3] if W_sc[3][t, i] else 0) for t in idx]
+        rows.append(dict(stock=s, zero_pct=100 * (log_r[s] == 0).mean(), gain=tot,
+                         from_new_links=cross, from_own_variance=tot - cross,
+                         as_catching_up=as_q, as_leader=as_l, catchup_days=len(idx),
+                         catchup_corr_with_missed_market=np.corrcoef([X[t, i] for t in idx], past)[0, 1]))
+    ct = pd.DataFrame(rows).set_index("stock").sort_values("zero_pct", ascending=False)
+    print(ct.round(4).to_string())
+    print("catchup_corr_with_missed_market: correlation between the return after a quiet spell")
+    print("and the market's moves during that spell. Near 0 = nothing to catch up on.")
+
     # permutation check for the adaptive matrix (circular shifts, 500 reps)
     print("\nCircular-shift permutation test for the adaptive matrix (500 reps, same as paper but fewer reps):")
     rng = np.random.default_rng(42)

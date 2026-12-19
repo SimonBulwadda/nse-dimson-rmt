@@ -1,0 +1,77 @@
+==============================================================================
+1-2. VALIDITY AND NORMALISATION
+==============================================================================
+
+paper normalisation (divide by adjusted variance)
+             mean_corr  min_eig      l1      l2      l3      l4      l5  sig_paper  sig_corrected
+raw             0.0285   0.6008  2.2308  1.4565  1.3063  1.2738  1.2155        2.0            4.0
+dimson_1lag     0.0646   0.3893  3.5233  1.7185  1.5159  1.5039  1.4120        5.0            7.0
+dimson_2lag     0.0922   0.2989  4.5567  2.0182  1.6635  1.5110  1.4555        6.0            9.0
+dimson_3lag     0.1208   0.2129  5.4653  2.1829  1.6730  1.6174  1.5385        6.0           10.0
+adaptive        0.0703   0.3258  3.7356  1.8070  1.6874  1.5302  1.4304        5.0            9.0
+
+clean normalisation (variance kept at 1)
+             mean_corr  min_eig      l1      l2      l3      l4      l5  sig_paper  sig_corrected
+raw             0.0285   0.6008  2.2308  1.4565  1.3063  1.2738  1.2155        2.0            4.0
+dimson_1lag     0.0623   0.3052  3.7320  1.6636  1.4886  1.4155  1.3527        5.0            7.0
+dimson_2lag     0.0872   0.1567  4.8077  1.8785  1.4893  1.4408  1.3914        5.0            8.0
+dimson_3lag     0.1089   0.0756  5.5706  2.0219  1.5666  1.4963  1.4270        6.0            9.0
+adaptive        0.0656   0.2570  3.9248  1.6985  1.5063  1.4847  1.3081        4.0            7.0
+
+==============================================================================
+3. IS THE GAIN JUST MORE LAGS? PLACEBO WITH RANDOMLY PLACED LOOK-BACKS
+==============================================================================
+Mean-correlation gain over 1-lag: rule 0.0033; placebo mean 0.0057, 95th pct 0.0077; p = 0.990
+Largest eigenvalue: rule 3.9248; placebo mean 3.9615, 95th pct 4.0363; p = 0.803
+-> p small = the rule's gain comes from WHICH returns get the extra look-back, not just from adding lags.
+
+==============================================================================
+4. SIMULATION: KNOWN FACTORS + INJECTED NON-TRADING
+==============================================================================
+100 simulations, N=32, T=1235, 3 true factors, non-trading probability per stock 2-36%.
+rmse = typical error in a pair's correlation vs the truth; mean_bias = average over/under-statement;
+ov1..3 = overlap of the estimated top-3 factors with the true ones (1 = perfect);
+top3_space = how well the estimated top-3 factors span the true ones together (1 = perfect).
+placebo = same number of extra look-backs as the rule, placed on random days.
+               rmse  l1_err     ov1     ov2     ov3  top3_space  mean_bias
+raw          0.0748 -2.0296  0.9971  0.9857  0.3672      0.8452    -0.0650
+dimson_1lag  0.0497 -0.3113  0.9969  0.9752  0.3444      0.8377    -0.0114
+dimson_2lag  0.0630 -0.0065  0.9950  0.9617  0.2573      0.8206    -0.0028
+dimson_3lag  0.0755  0.0474  0.9925  0.9474  0.2565      0.8151    -0.0025
+adaptive     0.0536  0.0465  0.9966  0.9724  0.3082      0.8315    -0.0004
+placebo      0.0521 -0.2503  0.9967  0.9731  0.3196      0.8333    -0.0096
+
+==============================================================================
+5. STABILITY ACROSS SUBPERIODS
+==============================================================================
+ov_f1..3 = overlap of the period's top factors with the full-sample ones.
+                         T  mean_corr     l1  sig_corrected  ov_f1  ov_f2  ov_f3
+period    matrix                                                                
+2021-2022 raw          495      0.020  2.311              2  0.897  0.366  0.497
+          dimson_1lag  495      0.042  3.316              6  0.915  0.009  0.300
+          dimson_3lag  495      0.067  4.901              6  0.885  0.439  0.189
+          adaptive     495      0.044  3.517              6  0.918  0.009  0.371
+2023-2025 raw          740      0.033  2.350              3  0.984  0.965  0.883
+          dimson_1lag  740      0.073  4.145              6  0.992  0.957  0.904
+          dimson_3lag  740      0.129  6.332              9  0.991  0.926  0.063
+          adaptive     740      0.077  4.343              7  0.992  0.959  0.135
+2021      raw          249      0.015  2.237              1  0.807  0.080  0.072
+          dimson_1lag  249      0.028  3.386              5  0.768  0.141  0.447
+          dimson_3lag  249      0.031  3.963              7  0.701  0.082  0.299
+          adaptive     249      0.029  3.594              6  0.775  0.065  0.053
+2022      raw          246      0.025  2.708              2  0.852  0.450  0.249
+          dimson_1lag  246      0.055  3.959              4  0.884  0.002  0.156
+          dimson_3lag  246      0.101  6.622              5  0.879  0.688  0.098
+          adaptive     246      0.059  4.296              4  0.877  0.126  0.097
+2023      raw          243      0.034  2.382              1  0.898  0.670  0.458
+          dimson_1lag  243      0.070  4.122              5  0.927  0.335  0.219
+          dimson_3lag  243      0.114  6.082              6  0.935  0.195  0.159
+          adaptive     243      0.073  4.345              5  0.927  0.354  0.200
+2024      raw          249      0.021  2.323              2  0.890  0.729  0.289
+          dimson_1lag  249      0.039  3.689              4  0.908  0.546  0.426
+          dimson_3lag  249      0.079  5.482              6  0.929  0.437  0.479
+          adaptive     249      0.044  3.966              5  0.914  0.585  0.030
+2025      raw          248      0.046  2.897              2  0.942  0.884  0.208
+          dimson_1lag  248      0.110  5.598              7  0.951  0.786  0.340
+          dimson_3lag  248      0.180  8.608              7  0.929  0.662  0.177
+          adaptive     248      0.112  5.715              6  0.947  0.786  0.029
