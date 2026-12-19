@@ -1,0 +1,251 @@
+==============================================================================
+0. REPRODUCTION CHECK
+==============================================================================
+T = 1235, N = 32, Q = 38.5938
+max |C_raw - saved C_raw_matrix.csv|       = 2.08e-16
+max |C_dimson - saved C_dimson_matrix.csv| = 4.44e-16
+
+==============================================================================
+1. STREAK-CONDITIONED INDICATOR
+==============================================================================
+In returns.ipynb the streak is computed on STANDARDISED returns,
+and the mask is applied to the lagged STANDARDISED returns.
+Exact zeros in standardised returns: 0 of 39520
+Exact zeros in raw log returns:      7505 of 39520 (18.99%)
+Lag observations masked by the notebook's rule: 0
+max |C_dimson(with mask) - C_dimson(no mask)| = 0.00e+00
+  -> As implemented, the mask never fires: a zero log return becomes
+     -mean/std after standardising, so (std_r == 0) is never true.
+
+If streaks are detected on raw log returns (the paper's description):
+  lag observations masked: 541 (1.37% of all)
+  max |r_j(t-1)| over masked cells = 0.00e+00
+  -> every masked lag value is already exactly 0, so zeroing it changes
+     nothing: the indicator is a no-op by construction (Referee 1 is right).
+If instead streaks are detected on raw returns but the mask is applied
+to the standardised lag (non-zero constant -mean/std), the change is:
+  max |dC| = 0.0005, mean off-diag corr 0.0646 -> 0.0646
+  -> a demeaning artefact, not a liquidity correction.
+
+Zero-return streaks (raw log returns), per stock:
+       zero_pct  streaks_gt3  days_in_streaks_gt3  longest_streak  masked_lags
+stock                                                                         
+UCHM      45.18           29                  167              15           80
+HAFR      31.50           17                   95              10           44
+FTGH      28.34           16                   80              10           32
+UMME      26.07           15                  123              47           78
+LBTY      24.70            7                   31               6           10
+SASN      24.29           10                   49               8           19
+SMER      23.72            8                   40               7           16
+IMH       23.24           18                  104              10           50
+NMG       21.70           15                  105              21           60
+DTK       21.54            6                   38              11           20
+COOP      20.49            2                    8               4            2
+BAT       20.08            6                   26               6            8
+ABSA      19.60            6                   26               5            8
+KEGN      19.43            7                   32               7           11
+KPLC      19.35            5                   23               6            8
+CARB      18.54            7                   34               7           13
+SCBK      18.30            5                   30               8           15
+KNRE      18.14            5                   29              10           14
+EVRD      17.65            2                   10               6            4
+TOTL      16.60            3                   17               6            8
+EQTY      15.87            4                   22               6           10
+NBV       15.38            5                   23               5            8
+EABL      13.52            3                   15               7            6
+CTUM      12.96            2                   10               6            4
+NSE       12.71            3                   13               5            4
+SCOM      12.63            2                    8               4            2
+KCB       12.15            2                    8               4            2
+SCAN      12.06            1                    4               4            1
+CIC       11.50            1                    4               4            1
+BRIT      11.42            0                    0               3            0
+NCBA      10.93            1                    5               5            2
+HFCK       8.10            1                    4               4            1
+
+Total streaks > 3 days: 214  (stocks with at least one: 31 of 32)
+
+==============================================================================
+2. PSD AND NORMALISATION OF THE DIMSON MATRIX
+==============================================================================
+min eigenvalue  C_raw          = 0.600766
+min eigenvalue  C_dimson       = 0.389307
+min eigenvalue  unnormalised D = 0.309933
+trace C_raw = 32.0000, trace C_dimson = 32.0000
+sum of eigenvalues: raw 32.0000, dimson 32.0000 (fixed at N, so the spectrum cannot be lifted uniformly)
+
+Full spectra (descending):
+         raw  dimson    diff
+rank                        
+1     2.2308  3.5233  1.2926
+2     1.4565  1.7185  0.2620
+3     1.3063  1.5159  0.2095
+4     1.2738  1.5039  0.2301
+5     1.2155  1.4120  0.1965
+6     1.2051  1.3352  0.1301
+7     1.1818  1.2813  0.0995
+8     1.1473  1.1885  0.0412
+9     1.1188  1.1663  0.0475
+10    1.1067  1.1566  0.0499
+11    1.0883  1.1147  0.0264
+12    1.0334  1.0842  0.0508
+13    1.0123  1.0099 -0.0023
+14    1.0089  0.9689 -0.0400
+15    0.9717  0.9501 -0.0215
+16    0.9612  0.9129 -0.0483
+17    0.9513  0.8796 -0.0718
+18    0.9222  0.8583 -0.0639
+19    0.9132  0.8458 -0.0674
+20    0.8902  0.8027 -0.0875
+21    0.8719  0.7662 -0.1057
+22    0.8419  0.7373 -0.1047
+23    0.8309  0.6735 -0.1574
+24    0.8010  0.6371 -0.1638
+25    0.7929  0.6200 -0.1730
+26    0.7639  0.5593 -0.2046
+27    0.7514  0.5350 -0.2163
+28    0.7344  0.4853 -0.2491
+29    0.6964  0.4623 -0.2341
+30    0.6797  0.4591 -0.2206
+31    0.6397  0.4471 -0.1926
+32    0.6008  0.3893 -0.2115
+
+Normalisation: C_dimson = D / sqrt(diag(D) diag(D)^T), where
+diag(D)_i = Var(r_i) + 2*Cov(r_i(t), r_i(t-1)) = 1 + 2*rho1_i on standardised returns.
+Adjusted diagonals < 1 (negative autocorrelation): 23 of 32
+Adjusted diagonals <= 0: 0
+Range of adjusted diagonals: 0.5736 to 1.5178, median 0.8402
+      adj_variance  lag1_autocorr  zero_pct
+SASN        0.5736        -0.2132   24.2915
+NSE         0.5908        -0.2046   12.7126
+SCAN        0.6056        -0.1972   12.0648
+TOTL        0.6100        -0.1950   16.5992
+LBTY        0.6221        -0.1889   24.6964
+CTUM        0.6476        -0.1762   12.9555
+BRIT        0.6739        -0.1631   11.4170
+EVRD        0.7158        -0.1421   17.6518
+CARB        0.7756        -0.1122   18.5425
+SMER        0.7833        -0.1083   23.7247
+HAFR        0.7842        -0.1079   31.4980
+HFCK        0.8185        -0.0908    8.0972
+FTGH        0.8250        -0.0875   28.3401
+KNRE        0.8265        -0.0868   18.1377
+EABL        0.8282        -0.0859   13.5223
+DTK         0.8285        -0.0857   21.5385
+NBV         0.8519        -0.0741   15.3846
+CIC         0.8538        -0.0731   11.4980
+NMG         0.8740        -0.0630   21.7004
+BAT         0.9188        -0.0406   20.0810
+IMH         0.9316        -0.0342   23.2389
+NCBA        0.9768        -0.0116   10.9312
+UCHM        0.9922        -0.0039   45.1822
+UMME        1.0059         0.0030   26.0729
+KEGN        1.0711         0.0355   19.4332
+COOP        1.1001         0.0500   20.4858
+SCBK        1.1499         0.0750   18.2996
+KPLC        1.2425         0.1213   19.3522
+ABSA        1.2934         0.1467   19.5951
+EQTY        1.3976         0.1988   15.8704
+KCB         1.4779         0.2389   12.1457
+SCOM        1.5178         0.2589   12.6316
+
+Mean off-diagonal correlation:
+  raw                                   0.0285
+  Dimson numerator / raw variances      0.0623
+  Dimson numerator / adjusted variances 0.0646  (what the paper reports)
+  total increase +0.0361 (+126.6% relative)
+    from lead-lag cross-covariances: +0.0338 (93.7% of increase)
+    from dividing by adjusted (shrunk) variances: +0.0023 (6.3% of increase)
+  pairs with |C_dimson| > 1: 0
+  lambda_1: raw 2.2308, numerator-only 3.9260, normalised Dimson 3.5233
+
+==============================================================================
+3. MARCHENKO-PASTUR BOUNDS AND SIGNAL COUNTS
+==============================================================================
+matrix           raw  dimson
+lambda1       2.2308  3.5233
+lmax_sigma1   1.3478  1.3478
+n_sig_sigma1  2.0000  5.0000
+sigma2_1mL1N  0.9303  0.8899
+lmax_1mL1N    1.2539  1.1994
+n_sig_1mL1N   4.0000  7.0000
+
+Iterative sigma^2 (remove all current signal eigenvalues, recompute):
+  raw: k=1: s2=0.9303, lmax=1.2539, count=4 -> k=4: s2=0.8041, lmax=1.0839, count=11 -> k=11: s2=0.5522, lmax=0.7442, count=27 -> k=27: s2=0.1047, lmax=0.1411, count=32 -> k=32: s2=0.0, lmax=0.0, count=32
+  dimson: k=1: s2=0.8899, lmax=1.1994, count=7 -> k=7: s2=0.6159, lmax=0.8302, count=19 -> k=19: s2=0.2367, lmax=0.319, count=32 -> k=32: s2=0.0, lmax=0.0, count=32
+  -> if the count keeps growing, there is no stable bulk edge: the
+     spectrum is a continuum and the signal count depends on the sigma^2 choice.
+
+Eigenvalues 1-6 relative to each bound:
+         raw  dimson    diff
+rank                        
+1     2.2308  3.5233  1.2926
+2     1.4565  1.7185  0.2620
+3     1.3063  1.5159  0.2095
+4     1.2738  1.5039  0.2301
+5     1.2155  1.4120  0.1965
+6     1.2051  1.3352  0.1301
+
+==============================================================================
+4. EIGENVECTOR OVERLAPS AND THE lambda_3 / lambda_4 GAP
+==============================================================================
+|u_raw_i . u_adj_j| (rows raw, cols adjusted):
+        adj u1  adj u2  adj u3  adj u4  adj u5
+raw u1   0.977   0.033   0.028   0.111   0.055
+raw u2   0.018   0.764   0.205   0.100   0.290
+raw u3   0.009   0.235   0.794   0.101   0.111
+raw u4   0.076   0.137   0.182   0.139   0.372
+raw u5   0.031   0.285   0.202   0.490   0.562
+Diagonal overlaps: 0.977, 0.764, 0.794, 0.139, 0.562
+Random-vector benchmark for N=32: E|u.v| ~ sqrt(2/(pi N)) = 0.141
+raw: lambda3 = 1.3063, lambda4 = 1.2738, gap = 0.0326 (2.56% of lambda4)
+dimson: lambda3 = 1.5159, lambda4 = 1.5039, gap = 0.0120 (0.80% of lambda4)
+mean spacing of dimson bulk eigenvalues (rank 6..N) = 0.0364
+
+Block bootstrap (500 reps, block 20 days) of the adjusted matrix (mask omitted: shown above to be a no-op):
+median |u_k(boot) . u_k(full)|: u1=0.977, u2=0.758, u3=0.351, u4=0.361, u5=0.309
+share of reps with overlap > 0.8: u1=1.00, u2=0.44, u3=0.04, u4=0.04, u5=0.01
+lambda3 - lambda4 bootstrap: median 0.1021, 5-95% [0.0263, 0.2328]
+median projection of full-sample u3 onto span(u3,u4) of bootstrap: 0.613
+
+==============================================================================
+5. VOLUME: NON-TRADING vs UNCHANGED-PRICE ZEROS
+==============================================================================
+Volume column present; missing on 2.25% of stock-days, zero on 0.00%.
+       zero_days  zero_and_no_volume  zero_but_traded  nonzero_but_no_volume  tfr_volume  median_price  tick_over_price_pct  pct_zeros_traded
+stock                                                                                                                                        
+UCHM         558                  11              547                      0       99.11          0.22                 4.55             98.03
+HAFR         389                   5              384                      0       99.60          0.36                 2.78             98.71
+FTGH         350                  75              275                      2       93.77          1.26                 0.79             78.57
+UMME         322                 119              203                      2       90.20          9.59                 0.10             63.04
+LBTY         305                 148              157                      1       87.94          6.50                 0.15             51.48
+SASN         300                 105              195                      1       91.42         19.15                 0.05             65.00
+SMER         293                 137              156                      2       88.74          2.70                 0.37             53.24
+IMH          287                   5              282                      0       99.60         20.60                 0.05             98.26
+NMG          268                  14              254                      0       98.87         17.25                 0.06             94.78
+DTK          266                  24              242                      1       97.98         53.88                 0.02             90.98
+COOP         253                   0              253                      0      100.00         12.85                 0.08            100.00
+BAT          248                  50              198                      1       95.87        427.38                 0.00             79.84
+ABSA         242                   0              242                      0      100.00         12.05                 0.08            100.00
+KEGN         240                   1              239                      0       99.92          3.60                 0.28             99.58
+KPLC         239                   0              239                      0      100.00          1.60                 0.62            100.00
+CARB         229                  10              219                      1       99.11         14.40                 0.07             95.63
+SCBK         226                   2              224                      0       99.84        160.25                 0.01             99.12
+KNRE         224                   0              224                      0      100.00          0.58                 1.72            100.00
+EVRD         218                  16              202                      0       98.70          1.06                 0.94             92.66
+TOTL         205                  59              146                      2       95.06         23.05                 0.04             71.22
+EQTY         196                   0              196                      0      100.00         45.50                 0.02            100.00
+NBV          190                  76              114                      0       93.85          3.06                 0.33             60.00
+EABL         167                   3              164                      0       99.76        164.38                 0.01             98.20
+CTUM         160                   0              160                      0      100.00          9.94                 0.10            100.00
+NSE          157                   1              156                      0       99.92          7.08                 0.14             99.36
+SCOM         156                   0              156                      0      100.00         24.10                 0.04            100.00
+KCB          150                   0              150                      0      100.00         38.95                 0.03            100.00
+SCAN         149                  10              139                      0       99.19          2.96                 0.34             93.29
+CIC          142                   0              142                      0      100.00          2.16                 0.46            100.00
+BRIT         141                   1              140                      0       99.92          6.34                 0.16             99.29
+NCBA         135                   1              134                      0       99.92         37.65                 0.03             99.26
+HFCK         100                   3               97                      0       99.76          3.95                 0.25             97.00
+
+All stocks: 7505 zero-return days; 876 (11.7%) have no recorded volume, 6629 (88.3%) traded with an unchanged price.
+(tick_over_price_pct assumes a KES 0.01 tick; check the NSE tick schedule.)
