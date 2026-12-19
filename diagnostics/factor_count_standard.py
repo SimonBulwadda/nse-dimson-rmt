@@ -38,11 +38,11 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import build_returns, eig_desc, load_panel, mp_edges, normalise  # noqa: E402
-from rerun_paper_results import CUTOFF, quiet_mask  # noqa: E402
-from signal_count_stability import block_flip, sc_raw, shift  # noqa: E402
+from common import build_returns, eig_desc, load_panel, mp_edges, normalise  # noqa: E402
+from common import CUTOFF, quiet_mask  # noqa: E402
+from common import block_flip, sc_raw, shift  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / ("factor_count_standard_real_output.txt" if "--real-only" in sys.argv
+OUT = Path(__file__).resolve().parents[1] / "results" / ("factor_count_standard_real_output.txt" if "--real-only" in sys.argv
                                          else "factor_count_standard_output.txt")
 N_SHIFT = 2000
 N_FLIP = 1000

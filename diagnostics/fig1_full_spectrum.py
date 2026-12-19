@@ -13,11 +13,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import build_returns, eig_desc, load_panel, mp_edges, normalise, upper  # noqa: E402
-from rerun_paper_results import CUTOFF, quiet_mask  # noqa: E402
-from signal_count_stability import sc_raw  # noqa: E402
+from common import build_returns, eig_desc, load_panel, mp_edges, normalise, upper  # noqa: E402
+from common import CUTOFF, quiet_mask  # noqa: E402
+from common import sc_raw  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "rerun"
+OUT = Path(__file__).resolve().parents[1] / "figures"
+OUT.mkdir(exist_ok=True)
 df = load_panel()
 _, log_r, std_r = build_returns(df)
 T, N = std_r.shape
@@ -48,7 +49,7 @@ p(f"MP sigma2=1 check: Nigeria Q=12.43 -> {mp_edges(1, 12.43)[1]:.3f}; JSE Q=32.
 p("\nFull spectra:")
 p(pd.DataFrame({"raw": er.round(4), "Dimson": en.round(4), "change": diff.round(4)}, index=range(1, N + 1)).to_string())
 txt = "\n".join(lines)
-(OUT / "fig1_full_spectrum_numbers.txt").write_text(txt)
+(OUT.parent / "results" / "figure1_numbers.txt").write_text(txt)
 print(txt)
 
 fig, ax = plt.subplots(figsize=(7.5, 4.5))
@@ -68,4 +69,4 @@ ax.set_xticks([1, 4, 8, 12, 16, 20, 24, 28, 32])
 ax.legend(frameon=False, fontsize=8)
 ax.set_title("Full eigenvalue spectrum, raw vs Dimson-adjusted (sum fixed at N = 32)", fontsize=10)
 fig.tight_layout()
-fig.savefig(OUT / "fig1_full_spectrum.png", dpi=200)
+fig.savefig(OUT / "figure1_full_spectrum.png", dpi=200)

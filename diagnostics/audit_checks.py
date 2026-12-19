@@ -21,11 +21,11 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import build_returns, eig_desc, load_panel, normalise, upper  # noqa: E402
-from streak_lag_analysis import dimson_general  # noqa: E402
-from stress_test_adaptive import windows  # noqa: E402
+from common import build_returns, eig_desc, load_panel, normalise, upper  # noqa: E402
+from common import dimson_general  # noqa: E402
+from common import windows  # noqa: E402
 from factor_count_standard import ahn_horenstein_er, onatski_ed  # noqa: E402
-from rerun_paper_results import quiet_mask, CUTOFF  # noqa: E402
+from common import quiet_mask, CUTOFF  # noqa: E402
 
 SECTOR = {
     "Banking": ["ABSA", "COOP", "DTK", "EQTY", "HFCK", "IMH", "KCB", "NCBA", "SCBK"],
@@ -111,7 +111,7 @@ def main():
     out.extend(winsor_check())
     out.extend(delay_check())
     txt = "\n".join(out)
-    Path(__file__).with_name("audit_checks_output.txt").write_text(txt + "\n")
+    (Path(__file__).resolve().parents[1] / "results" / "audit_checks_output.txt").write_text(txt + "\n")
     print(txt)
 
 

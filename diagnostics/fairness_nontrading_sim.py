@@ -34,11 +34,11 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import eig_desc, mp_edges  # noqa: E402
+from common import eig_desc, mp_edges  # noqa: E402
 from factor_count_standard import (RMAX, ahn_horenstein_er, corr, flip_steps, onatski_ed,  # noqa: E402
                                    seq_count, shift_pvals)
 
-OUT = Path(__file__).resolve().parent / "fairness_nontrading_sim_output.txt"
+OUT = Path(__file__).resolve().parents[1] / "results" / "fairness_nontrading_sim_output.txt"
 N_SIM = 100
 N_DRAW = 1000
 SEED = 1990

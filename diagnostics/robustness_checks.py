@@ -37,13 +37,13 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import ROOT, eig_desc, load_panel, normalise, upper  # noqa: E402
-from streak_lag_analysis import dimson_general  # noqa: E402
-from stress_test_adaptive import streak_np  # noqa: E402
-from rerun_paper_results import CUTOFF, quiet_mask  # noqa: E402
+from common import ROOT, eig_desc, load_panel, normalise, upper  # noqa: E402
+from common import dimson_general  # noqa: E402
+from common import streak_np  # noqa: E402
+from common import CUTOFF, quiet_mask  # noqa: E402
 from factor_count_standard import ahn_horenstein_er, onatski_ed  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "robustness_checks_output.txt"
+OUT = Path(__file__).resolve().parents[1] / "results" / "robustness_checks_output.txt"
 SEED = 2027
 
 

@@ -15,9 +15,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import eig_desc, normalise, upper  # noqa: E402
-from streak_lag_analysis import dimson_general  # noqa: E402
-from stress_test_adaptive import windows  # noqa: E402
+from common import eig_desc, normalise, upper  # noqa: E402
+from common import dimson_general  # noqa: E402
+from common import windows  # noqa: E402
 
 def run(rng, plo, phi, bl, bh, T=1235, N=32):
     f = rng.standard_normal(T); b = rng.uniform(bl, bh, N)
@@ -50,5 +50,5 @@ for plo, phi in ((0.1, 0.5), (0.3, 0.8)):
                              market_cos=np.mean([r[k][0] for r in res]).round(3),
                              mean_corr_vs_true=np.mean([r[k][1] for r in res]).round(3)))
 out = pd.DataFrame(rows).to_string(index=False)
-(Path(__file__).resolve().parent / "recovery_check_output.txt").write_text(out)
+(Path(__file__).resolve().parents[1] / "results" / "recovery_check_output.txt").write_text(out)
 print(out)

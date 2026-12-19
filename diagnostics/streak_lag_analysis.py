@@ -24,10 +24,9 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import (build_returns, eig_desc, load_panel, mp_edges,  # noqa: E402
-                                 normalise, upper, zero_streak)
+from common import build_returns, eig_desc, load_panel, mp_edges, normalise, upper, zero_streak  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "streak_lag_analysis_output.txt"
+OUT = Path(__file__).resolve().parents[1] / "results" / "streak_lag_analysis_output.txt"
 MAXLAG = 3
 
 

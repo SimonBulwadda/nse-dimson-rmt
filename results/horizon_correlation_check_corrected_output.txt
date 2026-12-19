@@ -1,4 +1,4 @@
-DATA: paper
+DATA: corrected
                        mean pairwise correlation  lambda_1  observations  mean corr vs daily raw
 daily raw                                 0.0293    2.2498        1235.0                    1.00
 daily Dimson (agreed)                     0.0748    3.7847        1235.0                    2.55

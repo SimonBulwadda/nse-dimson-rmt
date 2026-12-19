@@ -19,11 +19,11 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import build_returns, eig_desc, load_panel, normalise, upper  # noqa: E402
-from streak_lag_analysis import dimson_general  # noqa: E402
-from stress_test_adaptive import clean_norm, standardise, windows  # noqa: E402
+from common import build_returns, eig_desc, load_panel, normalise, upper  # noqa: E402
+from common import dimson_general  # noqa: E402
+from common import clean_norm, standardise, windows  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "averaging_simulation_output.txt"
+OUT = Path(__file__).resolve().parents[1] / "results" / "averaging_simulation_output.txt"
 
 
 def part_a():

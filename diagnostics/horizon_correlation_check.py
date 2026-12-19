@@ -13,9 +13,9 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import eig_desc, load_panel, normalise, upper
-from streak_lag_analysis import dimson_general
-from rerun_paper_results import CUTOFF, quiet_mask
+from common import eig_desc, load_panel, normalise, upper  # noqa: E402
+from common import dimson_general  # noqa: E402
+from common import CUTOFF, quiet_mask  # noqa: E402
 from robustness_checks import build_panel, panel_arrays, standardise, windows_cap
 
 DATA = sys.argv[1] if len(sys.argv) > 1 else "corrected"
@@ -41,5 +41,5 @@ out["mean corr vs daily raw"] = (out["mean pairwise correlation"] / rows["daily 
 txt = f"DATA: {DATA}\n" + out.round(4).to_string()
 txt += ("\nNote: lambda_1 from longer-horizon returns is inflated by noise when observations are few "
         "(monthly: about 58), so mean correlation is the cleaner comparison.")
-(Path(__file__).resolve().parent / f"horizon_correlation_check_{DATA}_output.txt").write_text(txt)
+(Path(__file__).resolve().parents[1] / "results" / f"horizon_correlation_check_{DATA}_output.txt").write_text(txt)
 print(txt)

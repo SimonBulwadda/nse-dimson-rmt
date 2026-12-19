@@ -1,4 +1,4 @@
-DATA: paper
+DATA: corrected
 One-day moves above 30% left in the panel (to confirm as real price moves):
   2024-08-21 IMH log return +0.508
   2024-10-29 KEGN log return +0.271

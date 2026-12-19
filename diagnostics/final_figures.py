@@ -5,7 +5,6 @@ Figure 3: measured price delay vs mean absolute correlation shift.
 Figure 1 is diagnostics/fig1_full_spectrum.py (copied unchanged).
 Run from repo root: python diagnostics/final_figures.py
 """
-import shutil
 import sys
 from pathlib import Path
 
@@ -15,12 +14,12 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import build_returns, eig_desc, load_panel, normalise  # noqa: E402
-from streak_lag_analysis import dimson_general  # noqa: E402
-from stress_test_adaptive import windows  # noqa: E402
-from rerun_paper_results import quiet_mask, CUTOFF  # noqa: E402
+from common import build_returns, eig_desc, load_panel, normalise  # noqa: E402
+from common import dimson_general  # noqa: E402
+from common import windows  # noqa: E402
+from common import quiet_mask, CUTOFF  # noqa: E402
 
-OUT = Path("/mnt/project-files/figures_final")
+OUT = Path(__file__).resolve().parents[1] / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 POS, NEG, INK, INK2, GRID = "#257de0", "#ec4647", "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK,
@@ -96,10 +95,7 @@ plt.close(fig)
 notes.append(f"Figure 3: r = {r:+.4f}; slope {b1:.4f}; delay range {delay.min():.3f} to {delay.max():.3f}; "
              f"shift range {d.min():.3f} to {d.max():.3f}; labelled: " + ", ".join(names[i] for i in sorted(lab)))
 
-# ---------------- Figure 1: copy ----------------
-src = Path(__file__).resolve().parent / "rerun" / "fig1_full_spectrum.png"
-shutil.copy(src, OUT / "figure1_full_spectrum.png")
-notes.append("Figure 1: copied from diagnostics/rerun/fig1_full_spectrum.png (post-#12 data).")
+# Figure 1 is drawn by diagnostics/fig1_full_spectrum.py (same folder).
 txt = "\n".join(notes)
-(OUT / "figure_numbers.txt").write_text(txt + "\n")
+(Path(__file__).resolve().parents[1] / "results" / "figure_numbers.txt").write_text(txt + "\n")
 print(txt)

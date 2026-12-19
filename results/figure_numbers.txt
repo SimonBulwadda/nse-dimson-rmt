@@ -1,0 +1,2 @@
+Figure 2: lambda1 3.7847, lambda2 1.8504; labelled |loading| > 0.20: F1 KCB +0.31, ABSA +0.29, EQTY +0.28, COOP +0.25, SCOM +0.25, DTK +0.23, KEGN +0.23, KNRE +0.23, SCBK +0.20, NSE +0.20; F2 SMER +0.34, FTGH +0.32, CIC +0.27, KNRE +0.26, SCAN +0.26, NCBA -0.25, ABSA -0.24, EVRD +0.23, KPLC +0.21
+Figure 3: r = +0.6860; slope 0.1406; delay range -0.020 to 0.227; shift range 0.037 to 0.083; labelled: ABSA, DTK, FTGH, KCB, KNRE, NBV, UCHM

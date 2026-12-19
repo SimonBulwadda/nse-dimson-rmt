@@ -25,11 +25,11 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import build_returns, eig_desc, load_panel, mp_edges, upper  # noqa: E402
-from streak_lag_analysis import dimson_general  # noqa: E402
-from stress_test_adaptive import MAXLAG, clean_norm, windows  # noqa: E402
+from common import build_returns, eig_desc, load_panel, mp_edges, upper  # noqa: E402
+from common import dimson_general  # noqa: E402
+from common import MAXLAG, normalise, windows  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "volume_quiet_rerun_output.txt"
+OUT = Path(__file__).resolve().parents[1] / "results" / "volume_quiet_rerun_output.txt"
 N_PLACEBO = 500
 
 
@@ -52,7 +52,7 @@ def main():
         "thin_10pct": v < 0.10 * med,
         "thin_25pct": v < 0.25 * med,
     }
-    C1 = clean_norm(dimson_general(X, {1: np.ones_like(X)}))
+    C1 = normalise(dimson_general(X, {1: np.ones_like(X)}))
     ev1 = eig_desc(C1)[0]
     mkt = X.mean(axis=1)
     rng = np.random.default_rng(11)
@@ -60,7 +60,7 @@ def main():
     rows, catch = [], {}
     for name, Z in quiet.items():
         W = windows(Z)
-        C = clean_norm(dimson_general(X, W))
+        C = normalise(dimson_general(X, W))
         ev, V = eig_desc(C)
         _, lm2 = mp_edges(1 - ev[0] / N, Q)
         gain = upper(C).mean() - upper(C1).mean()
@@ -71,7 +71,7 @@ def main():
                 idx = rng.permutation(np.arange(MAXLAG, T))
                 Wp[2][idx[:int(W[2][:, j].sum())], j] = 1
                 Wp[3][idx[:int(W[3][:, j].sum())], j] = 1
-            Cp = clean_norm(dimson_general(X, Wp))
+            Cp = normalise(dimson_general(X, Wp))
             pg[p] = upper(Cp).mean() - upper(C1).mean()
             pl[p] = eig_desc(Cp)[0][0]
         # catch-up correlation pooled over all stocks
@@ -94,7 +94,7 @@ def main():
             l1=ev[0], placebo_l1_mean=pl.mean(), p_l1=np.mean(pl >= ev[0]),
             sig_corrected=int((ev > lm2).sum()),
             catchup_corr_pooled=np.corrcoef(ys, ps)[0, 1], catchup_n=len(ys)))
-    print("Clean normalisation (each stock's variance kept at 1). 1-lag Dimson for reference: "
+    print("Long-run normalisation (agreed change #6). 1-lag Dimson for reference: "
           f"mean corr {upper(C1).mean():.4f}, l1 {ev1[0]:.4f}.")
     print(f"p_gain / p_l1 = share of {N_PLACEBO} random placements that do at least as well as the rule "
           "(small = the rule picks the right days).")

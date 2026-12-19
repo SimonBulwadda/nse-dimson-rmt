@@ -1,4 +1,4 @@
-DATA: paper. Out-of-sample periods: 35 x 21 days; estimation window 500 days.
+DATA: corrected. Out-of-sample periods: 35 x 21 days; estimation window 500 days.
 Bias statistic b = sqrt(mean z^2): 1 = right; above 1 = risk under-forecast; below 1 = over-forecast.
 
                                                   daily     weekly    monthly

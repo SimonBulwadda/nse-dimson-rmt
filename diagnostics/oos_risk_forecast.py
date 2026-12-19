@@ -34,13 +34,13 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import load_panel  # noqa: E402
-from streak_lag_analysis import dimson_general  # noqa: E402
-from rerun_paper_results import CUTOFF, quiet_mask  # noqa: E402
+from common import load_panel  # noqa: E402
+from common import dimson_general  # noqa: E402
+from common import CUTOFF, quiet_mask  # noqa: E402
 from robustness_checks import build_panel, gmv, lw_shrink, panel_arrays, standardise, windows_cap  # noqa: E402
 
 DATA = sys.argv[1] if len(sys.argv) > 1 else "corrected"
-OUT = Path(__file__).resolve().parent / f"oos_risk_forecast_{DATA}_output.txt"
+OUT = Path(__file__).resolve().parents[1] / "results" / f"oos_risk_forecast_{DATA}_output.txt"
 EST, HOLD = 500, 21
 N_RAND = 500
 SEED = 2028
