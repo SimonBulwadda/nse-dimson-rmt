@@ -42,7 +42,8 @@ from referee_diagnostics import build_returns, eig_desc, load_panel, mp_edges, n
 from rerun_paper_results import CUTOFF, quiet_mask  # noqa: E402
 from signal_count_stability import block_flip, sc_raw, shift  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "factor_count_standard_output.txt"
+OUT = Path(__file__).resolve().parent / ("factor_count_standard_real_output.txt" if "--real-only" in sys.argv
+                                         else "factor_count_standard_output.txt")
 N_SHIFT = 2000
 N_FLIP = 1000
 N_BOOT = 500
@@ -230,6 +231,9 @@ def main():
     print("Fat tails (t, 4 d.o.f.), calm and turbulent periods shared by all stocks, a market factor;")
     print("market loadings 0.1-0.3 (NSE-like strength); case B adds two weak sector factors (loading 0.3 on 8 stocks each). Estimator: Dimson.")
     print("=" * 78)
+    if "--real-only" in sys.argv:
+        print("(simulation skipped: --real-only; simulations do not use the NSE data)")
+        return
     res = {}
     with Pool() as pool:
         for case, truth in (("A: 1 true factor", 1), ("B: 3 true factors", 3)):

@@ -1,78 +1,76 @@
 DATA: paper
 One-day moves above 30% left in the panel (to confirm as real price moves):
-  2021-05-11 IMH log return +0.847
-  2024-06-26 KNRE log return +0.704
-  2024-08-22 IMH log return +0.404
+  2024-08-21 IMH log return +0.508
   2024-10-29 KEGN log return +0.271
   2024-10-29 KPLC log return +0.404
   2025-06-24 UMME log return +0.444
 
 FULL SAMPLE (agreed estimator)
            T     N  l1_raw  l1_dim  l1_growth  corr_raw  corr_dim  corr_growth  ER_raw  ER_dim  ED_raw  ED_dim  min_eig_dim
-full  1235.0  32.0   2.231   3.659     64.028     0.029     0.071       148.26     1.0     1.0     1.0     1.0        0.388
+full  1235.0  32.0    2.25   3.785     68.226     0.029     0.075      154.988     1.0     1.0     1.0     1.0        0.376
 
 ==============================================================================
 A. TIME WINDOWS (returns re-standardised and quiet days re-defined inside each window)
 ==============================================================================
                  T     N  l1_raw  l1_dim  l1_growth  corr_raw  corr_dim  corr_growth  ER_raw  ER_dim  ED_raw  ED_dim  min_eig_dim  F1_match_raw  F1_match_dim
-2021         249.0  32.0   2.237   3.337     49.169     0.015     0.035      134.351     1.0     1.0     1.0     1.0       -0.455         0.807         0.713
-2022         246.0  32.0   2.708   4.051     49.599     0.025     0.074      193.431     1.0     1.0     1.0     1.0       -0.416         0.852         0.905
-2023         243.0  32.0   2.382   4.465     87.412     0.034     0.087      159.704     1.0     1.0     1.0     1.0       -0.688         0.898         0.891
-2024         249.0  32.0   2.323   3.580     54.110     0.021     0.047      123.846     1.0     2.0     1.0     0.0       -0.696         0.890         0.887
-2025         248.0  32.0   2.897   4.899     69.118     0.046     0.103      125.494     1.0     1.0     1.0     1.0       -0.216         0.942         0.975
-first half   617.0  32.0   2.315   3.497     51.036     0.025     0.063      153.318     1.0     1.0     1.0     1.0        0.221         0.947         0.965
-second half  618.0  32.0   2.316   3.934     69.882     0.031     0.076      145.217     1.0     1.0     1.0     1.0        0.072         0.970         0.984
+2021         249.0  32.0   2.239   3.339     49.159     0.015     0.033      129.477     1.0     1.0     1.0     1.0       -0.457         0.799         0.702
+2022         246.0  32.0   2.708   4.051     49.599     0.025     0.074      193.431     1.0     1.0     1.0     1.0       -0.416         0.852         0.899
+2023         243.0  32.0   2.382   4.465     87.412     0.034     0.087      159.704     1.0     1.0     1.0     1.0       -0.688         0.896         0.913
+2024         249.0  32.0   2.289   3.552     55.182     0.021     0.051      137.642     1.0     2.0     1.0     2.0       -0.745         0.897         0.878
+2025         248.0  32.0   2.897   4.899     69.118     0.046     0.103      125.494     1.0     1.0     1.0     1.0       -0.216         0.946         0.977
+first half   617.0  32.0   2.325   3.545     52.499     0.025     0.065      154.515     1.0     1.0     1.0     1.0        0.134         0.951         0.972
+second half  618.0  32.0   2.309   3.977     72.199     0.032     0.078      148.078     1.0     1.0     1.0     1.0        0.083         0.975         0.989
 Note: one year is about 247 days, so Q = T/N is about 7.7. A negative smallest eigenvalue means the
 one-year Dimson matrix is not a valid correlation matrix; lambda_1 and mean correlation are shown for direction only.
 
 Validity by window length (share of rolling windows, step 21 days, whose Dimson matrix has no negative eigenvalue):
-  250 days: 0% valid, median smallest eigenvalue -0.367
-  375 days: 17% valid, median smallest eigenvalue -0.068
-  500 days: 64% valid, median smallest eigenvalue 0.045
-  617 days: 97% valid, median smallest eigenvalue 0.133
-  800 days: 100% valid, median smallest eigenvalue 0.222
+  250 days: 0% valid, median smallest eigenvalue -0.369
+  375 days: 15% valid, median smallest eigenvalue -0.066
+  500 days: 58% valid, median smallest eigenvalue 0.032
+  617 days: 80% valid, median smallest eigenvalue 0.115
+  800 days: 100% valid, median smallest eigenvalue 0.214
 
 Rolling 617-day windows (half the sample), step 21 days: 30 windows
      l1_growth  corr_growth  ER_raw  ER_dim  ED_raw  ED_dim  F1_match_raw  F1_match_dim  min_eig_dim
-min     51.036      134.184     1.0     1.0     1.0     1.0         0.947         0.940       -0.048
-10%     58.091      139.199     1.0     1.0     1.0     1.0         0.954         0.945        0.007
-50%     64.989      146.143     1.0     1.0     1.0     1.0         0.965         0.962        0.133
-90%     70.102      168.542     1.0     1.0     1.0     1.0         0.972         0.973        0.237
-max     74.227      174.738     1.0     1.0     1.0     2.0         0.975         0.981        0.276
-Share of windows where Dimson lambda_1 > raw: 100%; mean correlation higher: 100%; Dimson matrix valid (min eigenvalue > 0): 97%
+min     52.499      144.690     1.0     1.0     1.0     1.0         0.950         0.951       -0.068
+10%     60.937      148.122     1.0     1.0     1.0     1.0         0.958         0.956       -0.011
+50%     68.206      155.387     1.0     1.0     1.0     1.0         0.965         0.970        0.115
+90%     72.531      168.542     1.0     1.0     1.0     2.0         0.977         0.981        0.215
+max     74.227      174.738     1.0     1.0     1.0     2.0         0.979         0.987        0.236
+Share of windows where Dimson lambda_1 > raw: 100%; mean correlation higher: 100%; Dimson matrix valid (min eigenvalue > 0): 80%
 
 ==============================================================================
 B. STOCK FILTER: trading-frequency cut-off, rebuilt with main.ipynb cell 1
 ==============================================================================
-Check: cut-off 0.80 rebuild equals the panel used here: False
+Check: cut-off 0.80 rebuild equals the panel used here: True
                   T     N  l1_raw  l1_dim  l1_growth  corr_raw  corr_dim  corr_growth  ER_raw  ER_dim  ED_raw  ED_dim  min_eig_dim  added  dropped  jumps_zeroed  zero_return_share
-TFR >= 0.70  1235.0  35.0   2.303   3.928     70.589     0.028     0.072      158.011     1.0     1.0     1.0     1.0        0.344    3.0      0.0           0.0             20.104
-TFR >= 0.75  1235.0  33.0   2.284   3.845     68.362     0.029     0.074      151.803     1.0     1.0     1.0     2.0        0.353    1.0      0.0           0.0             19.274
-TFR >= 0.80  1235.0  32.0   2.266   3.799     67.648     0.030     0.075      152.370     1.0     1.0     1.0     2.0        0.360    0.0      0.0           0.0             18.990
-TFR >= 0.85  1235.0  28.0   2.256   3.710     64.467     0.036     0.084      133.538     1.0     1.0     1.0     1.0        0.380    0.0      4.0           0.0             18.493
-TFR >= 0.90  1235.0  26.0   2.251   3.683     63.595     0.039     0.091      131.176     1.0     1.0     1.0     1.0        0.380    0.0      6.0           0.0             17.892
+TFR >= 0.70  1235.0  35.0   2.284   3.919     71.562     0.027     0.071      161.965     1.0     1.0     1.0     1.0        0.346    3.0      0.0           0.0             20.102
+TFR >= 0.75  1235.0  33.0   2.267   3.831     68.985     0.029     0.074      154.530     1.0     1.0     1.0     1.0        0.365    1.0      0.0           0.0             19.271
+TFR >= 0.80  1235.0  32.0   2.250   3.785     68.226     0.029     0.075      154.988     1.0     1.0     1.0     1.0        0.376    0.0      0.0           0.0             18.988
+TFR >= 0.85  1235.0  28.0   2.239   3.695     65.029     0.035     0.083      135.860     1.0     1.0     1.0     1.0        0.399    0.0      4.0           0.0             18.490
+TFR >= 0.90  1235.0  26.0   2.234   3.670     64.270     0.039     0.090      133.941     1.0     1.0     1.0     1.0        0.400    0.0      6.0           0.0             17.889
 
 500 random subsets of 24 of the 32 stocks:
      l1_growth  corr_growth  ER_raw  ER_dim  ED_raw  ED_dim  min_eig_dim
-min     45.174      115.917     1.0     1.0     1.0     1.0        0.400
-5%      49.283      125.317     1.0     1.0     1.0     1.0        0.417
-50%     55.382      147.767     1.0     1.0     1.0     1.0        0.444
-95%     61.317      175.900     1.0     1.0     2.0     2.0        0.472
-max     65.351      211.444     1.0     1.0     2.0     2.0        0.529
+min     48.790      119.660     1.0     1.0     1.0     1.0        0.384
+5%      52.608      129.948     1.0     1.0     1.0     1.0        0.403
+50%     59.199      153.549     1.0     1.0     1.0     1.0        0.435
+95%     65.149      182.304     1.0     1.0     2.0     2.0        0.462
+max     70.240      227.368     1.0     1.0     2.0     6.0        0.509
 Share of subsets where Dimson lambda_1 > raw: 100%; mean correlation higher: 100%
 
 ==============================================================================
 C. LAG LENGTH
 ==============================================================================
                                     T     N  l1_raw  l1_dim  l1_growth  corr_raw  corr_dim  corr_growth  ER_raw  ER_dim  ED_raw  ED_dim  min_eig_dim
-plain Dimson, 1 lag(s)         1235.0  32.0   2.231   3.523     57.943     0.029     0.065      126.565     1.0     1.0     1.0     1.0        0.389
-plain Dimson, 2 lag(s)         1235.0  32.0   2.231   4.557    104.267     0.029     0.092      223.150     1.0     1.0     1.0     1.0        0.299
-plain Dimson, 3 lag(s)         1235.0  32.0   2.231   5.465    144.999     0.029     0.121      323.473     1.0     1.0     1.0     2.0        0.213
-plain Dimson, 5 lag(s)         1235.0  32.0   2.231   6.719    201.209     0.029     0.155      442.503     1.0     1.0     1.0     2.0        0.088
-adaptive, cap 2 days           1235.0  32.0   2.231   3.625     62.487     0.029     0.069      142.202     1.0     1.0     1.0     1.0        0.384
-adaptive, cap 3 days (agreed)  1235.0  32.0   2.231   3.659     64.028     0.029     0.071      148.260     1.0     1.0     1.0     1.0        0.388
-adaptive, cap 4 days           1235.0  32.0   2.231   3.667     64.380     0.029     0.071      148.947     1.0     1.0     1.0     1.0        0.384
-adaptive, cap 5 days           1235.0  32.0   2.231   3.665     64.285     0.029     0.071      148.562     1.0     1.0     1.0     1.0        0.384
+plain Dimson, 1 lag(s)         1235.0  32.0    2.25   3.636     61.610     0.029     0.068      132.281     1.0     1.0     1.0     2.0        0.383
+plain Dimson, 2 lag(s)         1235.0  32.0    2.25   4.722    109.874     0.029     0.097      232.086     1.0     1.0     1.0     2.0        0.241
+plain Dimson, 3 lag(s)         1235.0  32.0    2.25   5.726    154.518     0.029     0.129      338.958     1.0     1.0     1.0     2.0        0.166
+plain Dimson, 5 lag(s)         1235.0  32.0    2.25   7.159    218.222     0.029     0.166      467.244     1.0     1.0     1.0     2.0        0.003
+adaptive, cap 2 days           1235.0  32.0    2.25   3.736     66.080     0.029     0.073      147.640     1.0     1.0     1.0     2.0        0.380
+adaptive, cap 3 days (agreed)  1235.0  32.0    2.25   3.785     68.226     0.029     0.075      154.988     1.0     1.0     1.0     1.0        0.376
+adaptive, cap 4 days           1235.0  32.0    2.25   3.792     68.540     0.029     0.075      155.667     1.0     1.0     1.0     2.0        0.378
+adaptive, cap 5 days           1235.0  32.0    2.25   3.788     68.393     0.029     0.075      155.178     1.0     1.0     1.0     1.0        0.370
 
 ==============================================================================
 D. OUT-OF-SAMPLE MINIMUM-VARIANCE PORTFOLIOS (estimate 500 days, hold 21, rebalance)
@@ -80,14 +78,14 @@ D. OUT-OF-SAMPLE MINIMUM-VARIANCE PORTFOLIOS (estimate 500 days, hold 21, rebala
 Dimson matrices are made valid by eigenvalue clipping (Rebonato & Jaeckel 1999) where needed.
 Out-of-sample days: 735 (147 weeks), 35 rebalances
                    weekly_vol_ann  daily_vol_ann  max_abs_weight  short_share
-raw                        14.027         10.020           0.139        0.042
-Dimson                     84.845        107.079           0.808        0.369
-raw + LW                   14.433          9.835           0.107        0.000
-Dimson + LW                14.374          9.812           0.122        0.000
-raw + RMT clip             14.108          9.884           0.133        0.012
-Dimson + RMT clip          14.526         10.900           0.192        0.190
-equal weight               14.990         11.178           0.031        0.000
-Weekly variance ratio Dimson / raw: 36.585 (95% CI 13.810 to 70.182)
-Weekly variance ratio Dimson + LW / raw + LW: 0.992 (95% CI 0.966 to 1.020)
-Weekly variance ratio Dimson + RMT clip / raw + RMT clip: 1.060 (95% CI 0.953 to 1.179)
-Weekly variance ratio Dimson + LW / equal weight: 0.919 (95% CI 0.748 to 1.146)
+raw                        14.248         10.010           0.138        0.037
+Dimson                     99.570        122.120           0.750        0.377
+raw + LW                   14.532          9.809           0.109        0.000
+Dimson + LW                14.410          9.853           0.127        0.001
+raw + RMT clip             14.269          9.908           0.132        0.012
+Dimson + RMT clip          14.483         10.890           0.191        0.199
+equal weight               15.112         11.133           0.031        0.000
+Weekly variance ratio Dimson / raw: 48.834 (95% CI 14.440 to 109.696)
+Weekly variance ratio Dimson + LW / raw + LW: 0.983 (95% CI 0.952 to 1.017)
+Weekly variance ratio Dimson + RMT clip / raw + RMT clip: 1.030 (95% CI 0.915 to 1.161)
+Weekly variance ratio Dimson + LW / equal weight: 0.909 (95% CI 0.740 to 1.127)
