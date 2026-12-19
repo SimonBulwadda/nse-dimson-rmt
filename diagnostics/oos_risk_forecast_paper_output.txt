@@ -1,0 +1,20 @@
+DATA: paper. Out-of-sample periods: 35 x 21 days; estimation window 500 days.
+Bias statistic b = sqrt(mean z^2): 1 = right; above 1 = risk under-forecast; below 1 = over-forecast.
+
+                                                  daily     weekly    monthly
+observations                                        735        140         35
+95% band                                      0.95-1.05  0.88-1.12  0.77-1.23
+equal weight, raw                                 1.102      1.406      1.818
+equal weight, Dimson                              1.017      1.298      1.694
+min-variance (raw), raw forecast                  1.193      1.698      1.985
+min-variance (Dimson), Dimson forecast            1.097      1.459      1.781
+random portfolios, raw: median b                  1.083      1.273      1.551
+random portfolios, raw: share inside band           15%         6%         2%
+random portfolios, Dimson: median b               1.077      1.271      1.559
+random portfolios, Dimson: share inside band        32%         2%         1%
+
+Diversification ratio, equal-weight portfolio (higher = more risk removed by diversifying):
+  forecast from raw (mean over periods):    4.181
+  forecast from Dimson (mean over periods): 3.274
+  realised, daily returns:                  4.012
+  realised, monthly (21-day) returns:       2.066
