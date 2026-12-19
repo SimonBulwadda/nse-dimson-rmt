@@ -1,7 +1,7 @@
 """
 Rerun every result in the paper with the agreed estimator (revision log change #3):
 adaptive streak-conditioned Dimson, quiet day = volume below 10% of the stock's
-median daily volume, look-back up to 3 days, clean scaling (variance kept at 1).
+median daily volume, look-back up to 3 days, long-run normalisation (change #6; clean scaling of change #3 superseded).
 
 The paper's procedure is otherwise unchanged: sigma^2 = 1 Marchenko-Pastur bound
 (the sigma^2 question is a separate log item), circular-shift permutation test
@@ -31,7 +31,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from referee_diagnostics import ROOT, build_returns, eig_desc, load_panel, mp_edges, upper  # noqa: E402
+from referee_diagnostics import ROOT, build_returns, eig_desc, load_panel, mp_edges, normalise, upper  # noqa: E402
 from streak_lag_analysis import dimson_general  # noqa: E402
 from stress_test_adaptive import clean_norm, windows  # noqa: E402
 
@@ -40,6 +40,9 @@ CUTOFF = 0.10
 N_PERM = 2000
 SEED = 42
 TOP = 5
+# Change #6: long-run normalisation (divide by each stock's Dimson-adjusted variance).
+# It is immune to intraday price averaging; clean_norm (change #3, superseded) is not.
+NORM = normalise
 
 
 def quiet_mask(vol_values, cutoff):
@@ -49,7 +52,7 @@ def quiet_mask(vol_values, cutoff):
 
 
 def sc_matrix(X, Q):
-    return clean_norm(dimson_general(X, windows(Q)))
+    return NORM(dimson_general(X, windows(Q)))
 
 
 def neff(u):
@@ -205,12 +208,12 @@ def main():
     print("ROBUSTNESS: VOLUME CUT-OFF")
     print("=" * 78)
     rng2 = np.random.default_rng(7)
-    C1 = clean_norm(dimson_general(X, {1: np.ones_like(X)}))
+    C1 = NORM(dimson_general(X, {1: np.ones_like(X)}))
     rob = []
     for label, c in [("no trades", 0.0), ("5%", 0.05), ("10% (main)", 0.10), ("15%", 0.15), ("20%", 0.20), ("25%", 0.25), ("50%", 0.50)]:
         Qc = (np.nan_to_num(vol, nan=0.0) == 0) if c == 0 else quiet_mask(vol, c)
         W = windows(Qc)
-        C = clean_norm(dimson_general(X, W))
+        C = NORM(dimson_general(X, W))
         ev = eig_desc(C)[0]
         gain = upper(C).mean() - upper(C1).mean()
         pg = []
@@ -220,7 +223,7 @@ def main():
                 idx = rng2.permutation(np.arange(3, T))
                 Wp[2][idx[:int(W[2][:, j].sum())], j] = 1
                 Wp[3][idx[:int(W[3][:, j].sum())], j] = 1
-            pg.append(upper(clean_norm(dimson_general(X, Wp))).mean() - upper(C1).mean())
+            pg.append(upper(NORM(dimson_general(X, Wp))).mean() - upper(C1).mean())
         rob.append(dict(cutoff=label, quiet_days_pct=100 * Qc.mean(), signals=int((ev > lmax).sum()),
                         lambda1=ev[0], lambda2=ev[1], lambda3=ev[2], lambda4=ev[3], lambda5=ev[4],
                         mean_corr=upper(C).mean(), min_eig=ev.min(), random_days_do_as_well=float(np.mean(np.array(pg) >= gain))))
