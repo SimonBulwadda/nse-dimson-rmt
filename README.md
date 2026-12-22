@@ -1,27 +1,48 @@
 # Dimson-Adjusted Random Matrix Spectral Decomposition in Frontier Equity Markets: Evidence from the Nairobi Securities Exchange
 
-Code, data and figures for the paper "Dimson-Adjusted Random Matrix Spectral Decomposition in Frontier Equity Markets: Evidence from the Nairobi Securities Exchange" (Bulwadda Simon and Kamami Wanjiru, ISBAT University).
+Code, data and figures for the revised paper "Dimson-Adjusted Random Matrix Spectral Decomposition in Frontier Equity Markets: Evidence from the Nairobi Securities Exchange" (Bulwadda Simon and Kamami Wanjiru, ISBAT University).
 
-The study builds a raw Pearson correlation matrix and a Dimson lead-lag adjusted matrix (conditioned by a streak-based T+3 settlement indicator) from daily closing prices of 32 NSE stocks (2021 to 2025, 1,235 trading days). It compares both against the Marchenko-Pastur noise boundary, tests the signal eigenvalues with a circular-shift permutation test, and examines eigenvector loadings.
+The study compares a raw Pearson correlation matrix with an adaptive, volume-conditioned Dimson matrix, built from daily NSE Day Prices (the day's volume-weighted average price) of 32 stocks, 2021 to 2025 (1,235 trading days).
+
+## Method in brief
+
+- **Quiet day:** a stock trades less than 10% of its median daily volume.
+- **Adaptive look-back:** after a normal day a return is paired with 1 lag. After 1 quiet day it gets 2 lags, and after 2 or more it gets 3, never more. The 3-day cap rests on a reaction-speed test: 99% of stocks respond to a large market move within 3 days.
+- **Normalisation:** the lead-lag matrix is scaled by each stock's long-run variance. This cancels the false next-day echo that averaged (VWAP) prices create.
+- **Factor count:** Onatski (2010) and Ahn and Horenstein (2013). Marchenko-Pastur edges are reported as a descriptive benchmark only, under both noise-variance conventions.
+- **Checks:** block bootstrap stability, random-placement benchmark, fake-data recovery with known answers, sub-periods, rolling windows, stock-filter and volume cut-offs, look-back caps, and risk forecasts on unseen data.
 
 ## Files
 
-- `NSE_data_all_stocks_2021.csv` to `NSE_data_all_stocks_2025.csv`: annual daily price files
-- `NSE_master_cleaned.csv`: the cleaned master panel used in the analysis
-- `C_raw_matrix.csv`: raw Pearson correlation matrix
-- `C_dimson_matrix.csv`: Dimson-adjusted correlation matrix
-- `C_dimson_adaptive_matrix.csv`: streak-conditioned variant
-- `permutation_test_results.json`: permutation test output (2,000 permutations)
-- `*.ipynb`: analysis notebooks (cleaning and returns, matrix construction and eigenvalue analysis, statistical tests)
-- `*.png`: figures used in the paper (eigenvalue spectra, factor loadings, heatmap, illiquidity vs correction scatter, permutation test)
-
-## Requirements
-
-Python 3 with numpy, pandas, scipy, matplotlib and Jupyter. A `requirements.txt` is included.
+- `NSE_data_all_stocks_2021.csv` to `NSE_data_all_stocks_2025.csv`: annual daily price files.
+- `NSE_master_cleaned.csv`: cleaned panel, built by `main.ipynb`. The bonus-issue adjustments for IMH and KNRE are applied once, and I&M's real 21 Aug 2024 move is kept.
+- `C_raw_matrix.csv`, `C_dimson_matrix.csv`: final raw and Dimson correlation matrices.
+- `main.ipynb`: data cleaning.
+- `diagnostics/`: all analysis scripts (see below).
+- `results/`: the text and CSV output of every script.
+- `figures/`: the three figures in the paper.
 
 ## How to reproduce
 
-Open the notebooks in Jupyter and run them in this order: data cleaning and returns, matrix construction and eigenvalue analysis, then the statistical tests. The cleaned panel and matrices are also provided as CSV files, so you can start from any stage.
+Install the requirements with `pip install -r requirements.txt`. Run everything from the repository root.
+
+1. `main.ipynb`, cell 1: rebuilds `NSE_master_cleaned.csv`. Optional, because the cleaned file is included.
+2. `python diagnostics/paper_results.py`: headline numbers, full spectra, factors 1 and 2, overlaps, volume cut-off robustness with the random-days benchmark, and both matrices.
+3. `python diagnostics/fig1_full_spectrum.py` and `python diagnostics/final_figures.py`: Figures 1 to 3.
+4. Supporting analyses, in any order:
+
+| Script | What it backs in the paper |
+|---|---|
+| `streak_lag_analysis.py` | Reaction-speed test behind the 3-day cap |
+| `volume_quiet_rerun.py` | Volume-defined quiet days: catch-up check and random-days benchmark by quiet-day definition |
+| `averaging_simulation.py` | Why the long-run normalisation is used (VWAP averaging simulation) |
+| `factor_count_standard.py` | Onatski and Ahn-Horenstein counts, bootstrap stability, fake-data accuracy (`--real-only` for the real data only) |
+| `fairness_nontrading_sim.py`, `recovery_check.py` | Fake data with delayed trading: how each count rule and each matrix performs |
+| `robustness_checks.py` | Appendix robustness table: years, halves, rolling windows, stock filters, random subsets, look-back caps |
+| `horizon_correlation_check.py`, `oos_risk_forecast.py` | Diversification and risk-forecast results |
+| `audit_checks.py` | Factor overlaps, factors 1 and 2 against observable characteristics, benchmark table, placebo, dividend check, delay link |
+
+`diagnostics/common.py` holds the shared estimator code. The fake-data simulations use many draws and take up to about 35 minutes on 4 cores. Set `OMP_NUM_THREADS=1` when running them.
 
 ## Data source and credit
 
@@ -36,4 +57,4 @@ Please cite the original datasets if you reuse them.
 
 ## Paper
 
-Link to be added once the preprint is posted on SSRN.
+Link to be added once the revised preprint is posted.

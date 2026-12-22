@@ -1,0 +1,59 @@
+T = 1235, N = 32, Q = 38.59; quiet stock-days 9.92%; zero-return stock-days 18.99%
+MP edges, sigma^2 = 1: 0.7040 to 1.3478
+        lambda1  lambda2  min_eig  mean_corr  above_MP_s2_1  above_MP_s2_adj  MP_upper_s2_adj  ER  ED
+matrix                                                                                               
+raw      2.2498   1.4775   0.5951     0.0293              2                4           1.2531   1   1
+Dimson   3.7847   1.8504   0.3755     0.0748              6                9           1.1884   1   1
+lambda1 change +68.2%; mean correlation change +155%
+ranks that rise: 1-10; trace raw 32.0000, Dimson 32.0000
+
+Full spectra
+       raw  Dimson
+1   2.2498  3.7847
+2   1.4775  1.8504
+3   1.3075  1.5226
+4   1.2612  1.4785
+5   1.2126  1.4495
+6   1.2040  1.3926
+7   1.1850  1.3223
+8   1.1387  1.2201
+9   1.1293  1.1900
+10  1.1148  1.1172
+11  1.0942  1.0745
+12  1.0438  1.0342
+13  1.0089  0.9754
+14  0.9957  0.9645
+15  0.9663  0.9258
+16  0.9612  0.8860
+17  0.9541  0.8615
+18  0.9281  0.8517
+19  0.9214  0.8126
+20  0.8835  0.7947
+21  0.8766  0.7208
+22  0.8261  0.6813
+23  0.8227  0.6627
+24  0.8013  0.6533
+25  0.7930  0.5551
+26  0.7633  0.5325
+27  0.7465  0.5046
+28  0.7293  0.4947
+29  0.6940  0.4641
+30  0.6767  0.4474
+31  0.6379  0.3992
+32  0.5951  0.3755
+
+Factors 1-2 of the Dimson matrix (sign: mean loading positive)
+  factor 1: lambda 3.7847, N_eff 19.6; KCB +0.31, ABSA +0.29, EQTY +0.28, COOP +0.25, SCOM +0.25, DTK +0.23, KEGN +0.23, KNRE +0.23
+  factor 2: lambda 1.8504, N_eff 17.0; SMER +0.34, FTGH +0.32, CIC +0.27, KNRE +0.26, SCAN +0.26, NCBA -0.25, ABSA -0.24, EVRD +0.23
+  overlaps |u_raw . u_dimson|, factors 1-5: 0.97, 0.77, 0.72, 0.18, 0.04
+
+Volume cut-off robustness (10% is the main specification)
+            quiet_days_pct  lambda1  mean_corr  min_eig  ER  ED  random_days_do_as_well
+cutoff                                                                                 
+no trades           2.2495   3.6712     0.0700   0.3750   1   1                   0.003
+5%                  6.1159   3.7100     0.0722   0.3740   1   1                   0.002
+10% (main)          9.9165   3.7847     0.0748   0.3755   1   1                   0.002
+15%                13.7323   3.7665     0.0737   0.3813   1   1                   0.225
+20%                17.0040   3.7895     0.0747   0.3739   1   1                   0.329
+25%                20.4833   3.8310     0.0765   0.3671   1   2                   0.276
+50%                34.1043   4.0156     0.0813   0.3238   1   2                   0.697

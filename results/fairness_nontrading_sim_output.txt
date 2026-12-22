@@ -1,0 +1,26 @@
+FAIRNESS CHECK: fake data with non-synchronous trading; 100 data sets per case, 1000 draws
+==============================================================================
+
+A: 1 true factor
+                                                           raw               Dimson
+MP1 (paper)                                right 11%, mean 3.3   right 0%, mean 7.4
+MPadj                                       right 0%, mean 5.2   right 0%, mean 9.2
+SHIFT (paper's test)                       right 11%, mean 3.3   right 0%, mean 7.0
+FLIP                                       right 76%, mean 1.4  right 77%, mean 1.0
+ED (Onatski 2010)                          right 92%, mean 1.0  right 72%, mean 0.8
+ER (Ahn-Horenstein 2013)                   right 98%, mean 1.0  right 90%, mean 1.2
+lambda_1 (mean)                                           2.10                 2.68
+market factor recovered (1 = perfect)                    0.922                0.836
+true factor space recovered (1 = perfect)                0.922                0.836
+
+B: 3 true factors
+                                                           raw              Dimson
+MP1 (paper)                                right 35%, mean 3.6  right 0%, mean 7.2
+MPadj                                       right 7%, mean 5.4  right 0%, mean 9.1
+SHIFT (paper's test)                       right 35%, mean 3.6  right 2%, mean 6.8
+FLIP                                       right 13%, mean 2.9  right 4%, mean 1.6
+ED (Onatski 2010)                           right 0%, mean 1.1  right 1%, mean 0.8
+ER (Ahn-Horenstein 2013)                    right 0%, mean 1.0  right 1%, mean 1.2
+lambda_1 (mean)                                           2.33                2.91
+market factor recovered (1 = perfect)                    0.896               0.835
+true factor space recovered (1 = perfect)                0.367               0.234

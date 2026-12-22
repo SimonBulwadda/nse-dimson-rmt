@@ -1,0 +1,9 @@
+DATA: corrected
+                       mean pairwise correlation  lambda_1  observations  mean corr vs daily raw
+daily raw                                 0.0293    2.2498        1235.0                    1.00
+daily Dimson (agreed)                     0.0748    3.7847        1235.0                    2.55
+2-day returns                             0.0476    2.9302         617.0                    1.62
+5-day returns                             0.0910    4.4725         247.0                    3.10
+10-day returns                            0.1366    6.1820         123.0                    4.66
+21-day returns                            0.1946    8.1560          58.0                    6.63
+Note: lambda_1 from longer-horizon returns is inflated by noise when observations are few (monthly: about 58), so mean correlation is the cleaner comparison.

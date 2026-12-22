@@ -1,0 +1,50 @@
+A. Eigenvector overlaps |u_raw . u_dimson|, top 5
+   rank-matched: 0.97, 0.77, 0.72, 0.18, 0.04
+   best match for each Dimson factor: F1<-raw F1 (0.97), F2<-raw F2 (0.77), F3<-raw F3 (0.72), F4<-raw F4 (0.18), F5<-raw F4 (0.50)
+   eigenvalues raw [2.25, 1.477, 1.307, 1.261, 1.213]  Dimson [3.785, 1.85, 1.523, 1.478, 1.449]
+   gaps Dimson l2-l3 0.328, l3-l4 0.044, l4-l5 0.029
+
+B. Factors 1-2 vs observable variables (OLS of loadings; sign fixed so mean loading > 0)
+   raw F1: R2 0.72; Banking +0.052 (t +1.9), Insurance -0.002 (t -0.1), Energy +0.003 (t +0.1), log_traded_value +0.030 (t +4.9), zero_return_rate -0.113 (t -0.7)
+      top loadings: KCB +0.38, EQTY +0.35, SCOM +0.32, ABSA +0.29, COOP +0.27, KEGN +0.21
+   raw F2: R2 0.38; Banking -0.037 (t -0.5), Insurance +0.039 (t +0.5), Energy +0.122 (t +1.4), log_traded_value -0.037 (t -2.3), zero_return_rate +0.231 (t +0.6)
+      top loadings: KEGN +0.38, KPLC +0.32, FTGH +0.31, KNRE +0.29, SCAN +0.26, EQTY -0.26
+   Dimson F1: R2 0.71; Banking +0.055 (t +2.5), Insurance +0.019 (t +0.7), Energy +0.031 (t +1.2), log_traded_value +0.020 (t +4.0), zero_return_rate -0.199 (t -1.6)
+      top loadings: KCB +0.31, ABSA +0.29, EQTY +0.28, COOP +0.25, SCOM +0.25, DTK +0.23
+   Dimson F2: R2 0.68; Banking -0.112 (t -2.1), Insurance +0.091 (t +1.5), Energy +0.110 (t +1.8), log_traded_value -0.048 (t -4.1), zero_return_rate -0.189 (t -0.6)
+      top loadings: SMER +0.34, FTGH +0.32, CIC +0.27, KNRE +0.26, SCAN +0.26, NCBA -0.25
+
+C. Benchmark on the real data
+               estimator  lambda1  mean_corr  min_eig  ER  ED
+                     raw    2.250     0.0293    0.595   1   1
+Dimson 1-lag (old paper)    3.636     0.0681    0.383   1   2
+      Dimson fixed 3-lag    5.726     0.1288    0.166   1   2
+       adaptive (agreed)    3.785     0.0748    0.376   1   1
+
+D. Placebo: illiquid half has NO true link; liquid half market loading 0.1-0.3 (100 fake data sets)
+   mean corr illiquid-placebo vs liquid: raw +0.0002, adaptive +0.0002 (true 0)
+   largest |corr| in that block (mean over sets): raw 0.150, adaptive 0.271
+   share of factor 1 carried by placebo stocks (true 0; a random direction gives 0.5): raw 0.157, adaptive 0.430
+   lambda1: raw 1.77, adaptive 2.19
+
+D. Placebo: illiquid half has NO true link; liquid half market loading 0.2-0.45 (100 fake data sets)
+   mean corr illiquid-placebo vs liquid: raw +0.0002, adaptive -0.0003 (true 0)
+   largest |corr| in that block (mean over sets): raw 0.148, adaptive 0.269
+   share of factor 1 carried by placebo stocks (true 0; a random direction gives 0.5): raw 0.040, adaptive 0.139
+   lambda1: raw 2.56, adaptive 2.76
+
+D. Placebo: illiquid half has NO true link; liquid half market loading 0.3-0.6 (100 fake data sets)
+   mean corr illiquid-placebo vs liquid: raw +0.0002, adaptive -0.0008 (true 0)
+   largest |corr| in that block (mean over sets): raw 0.147, adaptive 0.268
+   share of factor 1 carried by placebo stocks (true 0; a random direction gives 0.5): raw 0.019, adaptive 0.065
+   lambda1: raw 3.62, adaptive 3.75
+
+E. Winsorised returns (1st/99th percentile per stock)
+   as used: lambda1 raw 2.250 -> Dimson 3.785 (+68.2%), mean corr 0.0293 -> 0.0748 (+155%), ER 1, ED 1
+   winsorised: lambda1 raw 2.323 -> Dimson 4.062 (+74.9%), mean corr 0.0310 -> 0.0822 (+165%), ER 1, ED 2
+
+F. Correlation of each stock's mean |adjustment| with
+   zero-return rate: r = -0.370
+   quiet-day share (volume < 10% of median): r = -0.448
+   log mean traded value: r = +0.386
+   measured delay: corr(stock today, market yesterday): r = +0.686
