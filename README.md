@@ -48,10 +48,10 @@ Install the requirements with `pip install -r requirements.txt`. Run everything 
 
 Raw price data come from the Wanjawa Mendeley Data repository:
 
-- 2021: doi 10.17632/97hkwn5y3x.5
+- 2021: doi 10.17632/97hkwn5y3x.4
 - 2022: doi 10.17632/jmcdmnyh2s.2
-- 2023 to 2024: doi 10.17632/ss5pfw8xnk.1
-- 2025: doi 10.17632/2b63rx67xt.1
+- 2023 to 2024: doi 10.17632/ss5pfw8xnk.2
+- 2025: doi 10.17632/2b63rx67xt.2
 
 Please cite the original datasets if you reuse them.
 
